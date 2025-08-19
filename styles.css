@@ -5,39 +5,7 @@ body {
     background-color: #f4f4f4;
 }
 
-.highlights {
-    text-align:  center;
-    margin-left: 40px;
-}
-.contacts {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    background-color: aqua;
-    flex-direction: row;
-}
-.contact-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-.contacts img{
-    width: 40px;
-    height: 40px;
-}
-.contacts p {
-    margin: 0;
-    font-size: 14px;
-    color: #333;
-}
-.contacts a {
-    color: #007BFF;
-    text-decoration: none;
-    font-weight: 14px;
-}
-.contacts a:hover {
-    text-decoration: underline;
-}
+
 .contactform{
     background-image: url('assets/formimg.jpg');
     background-size: cover;
@@ -97,4 +65,10 @@ button {
 
 button:hover {
     background-color: #0056b3;
+}
+.error {
+    color: red;
+    font-size: 12px;
+    margin-bottom: 10px;
+    min-height: 10px;
 }

@@ -7,47 +7,31 @@
         <link rel="stylesheet" href="styles.css">
     </head>
     <body>
-        <section class="highlights">
-            <div class="contacts">
-                <div class="contact-item">
-                    <img src="assets/location.png" alt="Address">
-                    <p>Nakuru,Kenya</p>
-                </div>
-                <div class="contact-item"> 
-                    <img src="assets/telephone.png" alt="phone">
-                    <p>+2541234487</p></div>
-                <div class="contact-item">
-                    <img src="assets/send.png" alt="Email">
-                    <a>fridashop.co.ke</a>
-                </div>
-                <div class="contact-item">
-                    <img src="assets/internet.png" alt="Website">
-                    <a>www.fridashop.com</a>
-
-                </div>
-               
-                
-            </div>
-        </section>
         <section>
             <div class="contactform">
                 <div class="form-container">
                     <header><b>Send us a message</b></header>
                     <form id="Contacts-form">
                     <label for="name">Name</label>
-                    <input type="text" placeholder="Enter you name" required>
+                    <input type="text" id="name" placeholder="Enter you name" required>
+                    <span class="error" id="name-error" ></span>
                     <label for="email">Email</label>
-                    <input type="email" placeholder="Enter you email" required>
+                    <input type="email" id="email" placeholder="Enter you email" required>
+                    <span class="error" id="email-error" ></span>
                     <label for="phone">Phone</label>
-                    <input type="tel" placeholder="Enter you number" required>
+                    <input type="tel" id="phone" placeholder="Enter you number" required>
+                    <span class="error" id="phone-error" ></span>
                     <label for="message">Message</label>
-                    <input type="text" placeholder="Write your message...." required>
+                    <textarea id="message" placeholder="Write your message...." required></textarea>
+                    <span class="error" id="message-error" ></span>
                     <button type="submit">Send Message</button>
                     </form>
                 </div>
                 
             </div>
         </section>
+
+        <script src="script.js"></script>
 
     </body>
 </html>
