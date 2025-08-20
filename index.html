@@ -1,37 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Contact Form</title>
-        <link rel="stylesheet" href="styles.css">
-    </head>
-    <body>
-        <section>
-            <div class="contactform">
-                <div class="form-container">
-                    <header><b>Send us a message</b></header>
-                    <form id="Contacts-form">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" placeholder="Enter you name" required>
-                    <span class="error" id="name-error" ></span>
-                    <label for="email">Email</label>
-                    <input type="email" id="email" placeholder="Enter you email" required>
-                    <span class="error" id="email-error" ></span>
-                    <label for="phone">Phone</label>
-                    <input type="tel" id="phone" placeholder="Enter you number" required>
-                    <span class="error" id="phone-error" ></span>
-                    <label for="message">Message</label>
-                    <textarea id="message" placeholder="Write your message...." required></textarea>
-                    <span class="error" id="message-error" ></span>
-                    <button type="submit">Send Message</button>
-                    </form>
-                </div>
-                
-            </div>
-        </section>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Four Newsletter Subscribe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="subscribe-container" id="formContainer">
+    <h2>Join Our Premium Newsletter</h2>
+    <p>Exclusive tips, insights & updates. Be the first to know.</p>
+    <form id="subscribeForm">
+      <div class="input-group">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12l-4-4-4 4m8 0l-4 4-4-4" />
+        </svg>
+        <input type="email" id="emailInput" placeholder=" " required>
+        <label for="emailInput">Email Address</label>
+      </div>
+      <button type="submit">Subscribe</button>
+      <div class="message" id="formMessage"></div>
+    </form>
 
-        <script src="script.js"></script>
-
-    </body>
+    <!-- Success state -->
+    <div class="success-check" id="successState">
+      <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+        <circle cx="26" cy="26" r="25" fill="none"/>
+        <path class="checkmark__check" fill="none" d="M14 27l7 7 16-16"/>
+      </svg>
+      <h3 style="margin-top:1rem;color:#16a34a;">You’re subscribed! 🎉</h3>
+    </div>
+  </div>
+  <script src="script.js" defer></script>
+</body>
 </html>
