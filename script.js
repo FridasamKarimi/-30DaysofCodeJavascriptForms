@@ -1,60 +1,24 @@
-document.getElementById('contacts-form').addEventListener('submit', function
-    (event) {
-        event.preventDefault();
-        let isValid = true;
+const form = document.getElementById("subscribeForm");
+    const emailInput = document.getElementById("emailInput");
+    const formMessage = document.getElementById("formMessage");
+    const formContainer = document.getElementById("formContainer");
+    const successState = document.getElementById("successState");
 
-        //Reset error messages
-        document.querySelectorAll('.error').forEach(error => error.textContent = '');
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
 
-        //Name validation
-        const name = document.getElementById('name').value.trim();
-        if (!name) {
-            document.getElementById('name-error').textContent = 'Name is required';
-            isValid = false;
-        } else if (name.length < 2 || name.length > 50) {
-            document.getElementById('name-error').textContent = 'Name must be 2-50 characters';
-            isValid = false;
-        } else if (!/^[A-Za-z\s'-]+$/.test(name)) {
-        document.getElementById('name-error').textContent = 'Name can only conatin letters, spaces, hyphens,or apostrophe';
-        isValid = false;
-        }
+      const emailValue = emailInput.value.trim();
+      const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
-        // Email validation
-        const email = document.getElementById('email').value.trim();
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!email) {
-            document.getElementById('email-error').textContent = 'Email is required';
-            isValid = false;
-        } else if (!emailRegex.test(name)) {
-        document.getElementById('email-error').textContent = 'Enter a valid email';
-        isValid = false;
-        }
+      if (!emailPattern.test(emailValue)) {
+        formMessage.textContent = "❌ Please enter a valid email address.";
+        formMessage.className = "message error";
+        formMessage.style.display = "block";
+        emailInput.style.borderColor = "#dc2626";
+        return;
+      }
 
-
-        // Phone validation
-        const phone = document.getElementById('phone').value.trim();
-        const phoneRegex = /^\+254\d{9}$/;
-        if (!phone) {
-            document.getElementById('phone-error').textContent = 'Phone number is required';
-            isValid = false;
-        } else if (!phoneRegex.test(name)) {
-        document.getElementById('phone-error').textContent = 'Enter a valid phone number in the format (+254..';
-        isValid = false;
-        }
-        // Message validation
-        const message = document.getElementById('message').value.trim();
-        if (!message) {
-            document.getElementById('message-error').textContent = 'Message is required';
-            isValid = false;
-        } else if (!emailRegex.test(name)) {
-        document.getElementById('email-error').textContent = 'Message must be between 10-500 characters';
-        isValid = false;
-        }
-
-        //If all validations pass, show success message
-        if (isValid) {
-            alert('Form submitted successfully!');
-            document.getElementById('contacts-form').reset();//Clear form
-        }
-    }
-)
+      // Success
+      form.style.display = "none";
+      successState.style.display = "block";
+    });
